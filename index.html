@@ -132,7 +132,7 @@
 
         <label>
             Importo (amount)
-            <input id="amount" type="number" step="0.01" inputmode="decimal" placeholder="es. 24.50" required />
+            <input id="amount" type="text" inputmode="decimal" placeholder="es. 24.50 o 24,50" required />
         </label>
 
         <label>
@@ -303,9 +303,16 @@
                 return;
             }
 
+            const rawAmount = document.getElementById("amount").value.trim().replace(",", ".");
+            const parsedAmount = Number(rawAmount);
+            if (!rawAmount || Number.isNaN(parsedAmount)) {
+                errEl.textContent = "Inserisci un importo valido (es. 12.70 o 12,70).";
+                return;
+            }
+
             const rawItem = {
                 timestamp: new Date().toISOString(),
-                amount: Number(document.getElementById("amount").value),
+                amount: parsedAmount,
                 currency: document.getElementById("currency").value,
                 raw_merchant: rawMerchant,
                 description: getDescriptionValue()
